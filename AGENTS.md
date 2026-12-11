@@ -6,7 +6,7 @@ This package owns generic content records, frontmatter normalization, paths, tre
 
 ## Source map and contracts
 
-`src/pageData.ts` is the public entry point. `src/`, `docs/`, and `scripts/` contain the implementation, package documentation, and validation scripts. Keep the public API generic and preserve frontmatter and path behavior consumed by sites.
+`src/index.ts` is the package-root entry and maps to `dist/index.js`; `src/pageData.ts` is the feature module exposed through the `./pageData` subpath. `src/`, `docs/`, and `scripts/` contain the implementation, package documentation, and validation scripts. Keep the public API generic and preserve frontmatter and path behavior consumed by sites.
 
 ## Verification
 
