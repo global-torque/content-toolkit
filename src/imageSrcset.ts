@@ -24,6 +24,8 @@ export interface CreateImageSrcsetOptions<
   readonly buildUrl: (variant: TVariant, index: number) => string | undefined;
 }
 
+const ASCII_WHITESPACE = /[\t\n\f\r ]/;
+
 /**
  * Build a deterministic width-descriptor srcset from host-owned variants.
  *
@@ -56,7 +58,20 @@ export function createImageSrcset<
         );
       }
       const url = builtUrl?.trim();
-      return url ? `${url} ${String(width)}w` : undefined;
+      if (!url) {
+        return undefined;
+      }
+      // Candidate parsing splits on ASCII whitespace and commas.
+      if (
+        ASCII_WHITESPACE.test(url) ||
+        url.startsWith(',') ||
+        url.endsWith(',')
+      ) {
+        throw new TypeError(
+          'Image srcset URLs must not contain ASCII whitespace or start or end with a comma.',
+        );
+      }
+      return `${url} ${String(width)}w`;
     })
     .filter((entry): entry is string => entry !== undefined);
 
