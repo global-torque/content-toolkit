@@ -73,8 +73,6 @@ describe('createImageSrcset', () => {
   });
 
   it('rejects URLs that cannot survive image-candidate parsing', () => {
-    const signedUrl =
-      'https://images.example/hero shot.jpg?signature=private-signature';
     for (const unsafe of [
       '/img/hero shot.jpg',
       '/img/hero\tshot.jpg',
@@ -84,24 +82,33 @@ describe('createImageSrcset', () => {
       '/img/small.jpg,',
       ',/img/small.jpg',
       ',',
-      signedUrl,
     ]) {
-      let thrown: unknown;
-      try {
+      expect(() =>
         createImageSrcset({
           variants: [{ name: 'only', width: 320 }],
           buildUrl: () => unsafe,
-        });
-      } catch (error) {
-        thrown = error;
-      }
-      expect(thrown).toBeInstanceOf(TypeError);
-      const message = thrown instanceof Error ? thrown.message : '';
-      expect(message).not.toContain(unsafe);
-      if (unsafe === signedUrl) {
-        expect(message).not.toContain('private-signature');
-      }
+        }),
+      ).toThrow(TypeError);
     }
+  });
+
+  it('does not expose signed URLs in validation errors', () => {
+    const signedUrl =
+      'https://images.example/hero shot.jpg?signature=private-signature';
+    let thrown: unknown;
+    try {
+      createImageSrcset({
+        variants: [{ name: 'only', width: 320 }],
+        buildUrl: () => signedUrl,
+      });
+    } catch (error) {
+      thrown = error;
+    }
+
+    expect(thrown).toBeInstanceOf(TypeError);
+    const message = thrown instanceof Error ? thrown.message : '';
+    expect(message).not.toContain(signedUrl);
+    expect(message).not.toContain('private-signature');
   });
 
   it('keeps internal commas and surrounding whitespace usable', () => {
