@@ -4,6 +4,10 @@
 
 This package owns generic content records, frontmatter normalization, paths, trees, sorting, and image source sets. Product content policy, application rendering, site builds, and deployment belong to consuming sites.
 
+## Applicable skills
+
+Before planning, implementation, testing, or review of relevant work, load and apply `open-source-quality-steward` in your own session for reusable package or public API work.
+
 ## Source map and contracts
 
 `src/index.ts` is the package-root entry and maps to `dist/index.js`; `src/pageData.ts` is the feature module exposed through the `./pageData` subpath. `src/`, `docs/`, and `scripts/` contain the implementation, package documentation, and validation scripts. Keep the public API generic and preserve frontmatter and path behavior consumed by sites.
